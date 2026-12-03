@@ -172,7 +172,10 @@ function AnimatedModel({ src, alt, poster, radius, targetOpen, noOpen, print }) 
     <>
     <div className="gallery model">
       {!noOpen && <button className="open-btn" onClick={toggle}>{open ? 'סגירה' : 'פתיחה'}</button>}
-      {print && loaded && <button className="sample-chip" onClick={() => brandApi.current.sample?.()}>✨ עיצוב לדוגמה</button>}
+      {print && loaded && <div className="brand-cta">
+        <button className="brand-cta-up" onClick={() => brandApi.current.upload?.()}>⬆ העלו את העיצוב שלכם</button>
+        <button className="brand-cta-sample" onClick={() => brandApi.current.sample?.()}>✨ עיצוב לדוגמה</button>
+      </div>}
       <model-viewer
         ref={ref}
         key={src}
@@ -418,7 +421,7 @@ function BrandSlotRow({ mv, slot, loaded, multi, register, open, onOwn }) {
     setStatus(''); setWarn(''); setFileName('');
   };
   const clear = () => { setStatus(''); setWarn(''); setFileName(''); };
-  useEffect(() => register(slot.material, { apply, reset, clear, sample: slot.sample }), []);
+  useEffect(() => register(slot.material, { apply, reset, clear, sample: slot.sample, pick: () => input.current?.click() }), []);
   const onFile = async (e) => {
     const file = e.target.files?.[0]; e.target.value = '';
     if (!file) return;
@@ -472,11 +475,16 @@ function BrandPanel({ mv, print, loaded, open, api }) {
     setBranded(true); setNote('זה עיצוב לדוגמה של מותג דמיוני. עכשיו נסו עם שלכם!');
   };
   api.current.sample = sample;
+  const panel = useRef(null); const [flash, setFlash] = useState(false);
+  // the button on the model: one printed part opens the file picker straight away; several parts bring the panel into view
+  api.current.upload = () => { const rs = Object.values(rows.current);
+    if (rs.length === 1) { rs[0].pick(); return; }
+    panel.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setFlash(true); setTimeout(() => setFlash(false), 1600); };
   useEffect(() => { if (loaded && demoNext) { demoNext = false; sample(); } }, [loaded]);
   const reset = () => { Object.values(rows.current).forEach((r) => r.reset()); setBranded(false); setNote(''); };
   const lead = slots.find((s) => s.dieline) || slots[0];
   return (
-    <div className="brand-panel">
+    <div className={`brand-panel ${flash ? 'flash' : ''}`} ref={panel}>
       <div className="brand-head">
         <b>ראו את המותג שלכם על האריזה</b>
         <span>{multi ? 'לאריזה הזו כמה חלקים מודפסים. העלו עיצוב לכל חלק, או רק לחלק מהם.' : 'העלו את הפריסה הממותגת שלכם וראו אותה בתלת מימד'}</span>
@@ -609,6 +617,7 @@ function ProductCard({ index, product, onClick }) {
       <div className={`card-photo ${dark ? 'dark' : ''} ${studio ? 'studio' : ''}`} style={{ '--s': size }}>
         <span className="card-idx">{pad(index + 1)}</span>
         {product.isInternal && <span className="card-count internal">רכיב פנימי</span>}
+        {product.model3d?.print && <span className="card-brand">✨ ניתן למיתוג</span>}
         <img className="img-base sized" src={base || PLACEHOLDER} alt={product.name} loading="lazy"
           onError={(e) => { e.target.src = PLACEHOLDER; }} />
         {hover && <img className="img-hover sized" src={hover} alt="" aria-hidden="true" loading="lazy" />}
@@ -626,6 +635,26 @@ function ProductCard({ index, product, onClick }) {
 // =====================================================
 // PAGE HERO
 // =====================================================
+// home page: the same pack fades between plain and branded, so the feature is seen before it is read
+function HeroDemo({ onTry }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => { const t = setInterval(() => setOn((v) => !v), 2600); return () => clearInterval(t); }, []);
+  return (
+    <div className="hero-new hero-demo">
+      <div className="hero-demo-stage" onClick={onTry}>
+        <img src="./images/cards/demo-plain.webp" alt="אריזה ללא מיתוג" />
+        <img className={on ? 'on' : ''} src="./images/cards/demo-brand.webp" alt="אותה אריזה עם עיצוב לדוגמה" />
+        <span className={`hero-demo-tag ${on ? 'on' : ''}`}>{on ? 'עם המותג שלכם' : 'ללא מיתוג'}</span>
+      </div>
+      <div className="hero-demo-text">
+        <b>ראו את המותג שלכם על האריזה</b>
+        <span>בכל אריזה שמסומנת ״ניתן למיתוג״ אפשר להעלות את העיצוב שלכם ולראות אותו עליה בתלת־ממד, מכל כיוון.</span>
+        <button className="hero-try" onClick={onTry}>נסו בעצמכם</button>
+      </div>
+    </div>
+  );
+}
+
 function Hero({ crumbs, title, text, eyebrow, big, extra, children }) {
   return (
     <section className={`hero ${big ? 'big' : ''}`}>
@@ -689,10 +718,7 @@ export default function App() {
           text="בזלת מרחיבה את מגוון פתרונות האריזה שלה לתפרחות, מגולגלות, שמנים ומוצרים משולבים, כדי שתוכלו לבנות פורטפוליו מוצרים שמתאים לאסטרטגיה המסחרית שלכם. האריזות מוצגות ללא מיתוג, כך שתוכלו לבחור את האריזה המתאימה ולהתאים אותה למותג שלכם."
           extra={<>
             <button className="hero-cta" onClick={() => document.getElementById('cats')?.scrollIntoView({ behavior: 'smooth' })}>בחרו קטגוריה</button>
-            <div className="hero-new"><b>ראו את המותג שלכם על האריזה</b>
-              <span>בחרו אריזה, העלו את העיצוב שלכם וראו איך הוא נראה על האריזה בתלת־ממד. אפשר להעלות גרסאות נוספות ולבחון כל אחת על המודל עד שתגיעו לעיצוב הסופי.</span>
-              <button className="hero-try" onClick={() => { const d = getProduct('flower-standard'); const sb = getSubcategory(d.subcategoryId); demoNext = true; go(sb.parentId, sb.id, d.id); }}>נסו עיצוב לדוגמה</button>
-            </div></>}>
+            <HeroDemo onTry={() => { const d = getProduct('flower-standard'); const sb = getSubcategory(d.subcategoryId); demoNext = true; go(sb.parentId, sb.id, d.id); }} /></>}>
           <div className="strip"><div className="wrap strip-in">
             <span>IMC-GMP</span><i>·</i><span>{total} פתרונות אריזה</span><i>·</i>
             <span>{mainCategories.length} קטגוריות</span><i>·</i><span>ללא מיתוג – התאמה מלאה למותג</span>
@@ -792,6 +818,7 @@ export default function App() {
               {p.tags?.length > 0 && (
                 <div className="tags">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
               )}
+              {p.model3d?.print && <div id="brand-slot" key={p.id} />}
               {p.specs && (
                 <div className="specs">
                   <h3>מפרט טכני</h3>
@@ -802,7 +829,6 @@ export default function App() {
                   </tbody></table>
                 </div>
               )}
-              {p.model3d?.print && <div id="brand-slot" key={p.id} />}
             </div>
           </div>
           <button className="back" onClick={back}>→ חזרה</button>

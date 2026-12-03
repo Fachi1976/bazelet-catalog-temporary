@@ -247,3 +247,29 @@ a { cursor: pointer; }
 /* rights notices */
 .foot-rights { flex-basis: 100%; margin-top: 10px; font-size: 12px; line-height: 1.6; opacity: .78; text-align: center; }
 .brand-rights { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); line-height: 1.6; }
+
+/* --- making "brand it" visible (Dec 2026) --- */
+.hero-demo { flex-direction: row; align-items: center; gap: 18px; padding: 14px; max-width: 560px; }
+.hero-demo-stage { position: relative; flex: 0 0 168px; height: 236px; border-radius: 8px; background: #d9e0e8; overflow: hidden; cursor: pointer; }
+.hero-demo-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 12px 10px 30px; box-sizing: border-box; transition: opacity .9s ease; }
+.hero-demo-stage img + img { opacity: 0; }
+.hero-demo-stage img.on { opacity: 1; }
+.hero-demo-tag { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: #fff; color: #0f2a3f; transition: background .5s, color .5s; }
+.hero-demo-tag.on { background: #8dc63f; }
+.hero-demo-text { display: flex; flex-direction: column; gap: 6px; }
+.hero-demo-text .hero-try { background: #8dc63f; color: #0f2a3f; font-weight: 700; margin-top: 6px; }
+.hero-demo-text .hero-try:hover { background: #a3d95a; }
+@media (max-width: 560px) { .hero-demo-stage { flex-basis: 120px; height: 176px; } .hero-demo { gap: 12px; padding: 10px; } }
+
+.brand-cta { position: absolute; top: 14px; left: 14px; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.brand-cta button { border-radius: 8px; padding: 9px 16px; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(15,42,63,.18); }
+.brand-cta-up { background: #8dc63f; color: #0f2a3f; border: 0; font-size: 15px; }
+.brand-cta-up:hover { background: #7ab52f; }
+.brand-cta-sample { background: #fff; color: #0f2a3f; border: 1px solid var(--line); font-size: 13.5px; padding: 7px 13px !important; }
+.brand-cta-sample:hover { border-color: #8dc63f; }
+@media (max-width: 560px) { .brand-cta button { padding: 7px 11px; font-size: 13px; } .brand-cta-sample { font-size: 12px; } }
+.brand-panel { margin-top: 0; border-color: rgba(141,198,63,.7); box-shadow: 0 0 0 3px rgba(141,198,63,.12); transition: box-shadow .4s; }
+.brand-panel.flash { box-shadow: 0 0 0 5px rgba(141,198,63,.55); }
+
+.card-brand { position: absolute; bottom: 10px; left: 12px; z-index: 2; font-size: 12px; font-weight: 700; color: #0f2a3f; background: #c9ec97; border: 1px solid #8dc63f; padding: 3px 9px; border-radius: 20px; }
+@media (max-width: 560px) { .card-brand { font-size: 10.5px; padding: 2px 7px; bottom: 6px; left: 6px; } }
