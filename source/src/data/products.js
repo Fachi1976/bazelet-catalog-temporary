@@ -177,7 +177,7 @@ export const products = [
   {
     id: 'flower-gift',
     model3d: { anim: './images/models/anim-flower-gift.glb?v=r3n', targetOpen: '0.000m 0.09m -0.023m', radius: '0.76m',
-      print: { slots: [
+      print: { sampleBrand: 'בזלת', slots: [
         { label: 'הקופסה', material: 'Print', aspect: 963.78 / 1133.86, sample: './images/templates/sample-elements-box.jpg' },
         { label: 'השקית', material: 'Pouch', mode: 'lid', lid: [450, 150], aspect: 3, finish: [0.15, 0.42], sample: './images/templates/sample-elements-pouch.jpg' },
       ] } },

@@ -472,7 +472,7 @@ function BrandPanel({ mv, print, loaded, open, api }) {
   const register = (k, api) => { rows.current[k] = api; };
   const sample = async () => {
     for (const r of Object.values(rows.current)) if (r.sample) { await r.apply(r.sample); r.clear(); }
-    setBranded(true); setNote('זה עיצוב לדוגמה של מותג דמיוני. עכשיו נסו עם שלכם!');
+    setBranded(true); setNote(`זה עיצוב לדוגמה של מותג ${print.sampleBrand || 'דמיוני'}. עכשיו נסו עם שלכם!`);
   };
   api.current.sample = sample;
   const panel = useRef(null); const [flash, setFlash] = useState(false);
