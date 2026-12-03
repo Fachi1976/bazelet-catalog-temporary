@@ -642,8 +642,8 @@ function HeroDemo({ onTry }) {
   return (
     <div className="hero-new hero-demo">
       <div className="hero-demo-stage" onClick={onTry}>
-        <img src="./images/cards/demo-plain.webp?v=2" alt="אריזה ללא מיתוג" />
-        <img className={on ? 'on' : ''} src="./images/cards/demo-brand.webp?v=2" alt="אותה אריזה עם עיצוב של בזלת" />
+        <img src="./images/cards/demo-plain.webp?v=3" alt="אריזה ללא מיתוג" />
+        <img className={on ? 'on' : ''} src="./images/cards/demo-brand.webp?v=3" alt="אותה אריזה עם עיצוב של בזלת" />
         <span className={`hero-demo-tag ${on ? 'on' : ''}`}>{on ? 'עם המותג שלכם' : 'ללא מיתוג'}</span>
       </div>
       <div className="hero-demo-text">
