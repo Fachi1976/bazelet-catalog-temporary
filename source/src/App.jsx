@@ -642,8 +642,8 @@ function HeroDemo({ onTry }) {
   return (
     <div className="hero-new hero-demo">
       <div className="hero-demo-stage" onClick={onTry}>
-        <img src="./images/cards/demo-plain.webp" alt="אריזה ללא מיתוג" />
-        <img className={on ? 'on' : ''} src="./images/cards/demo-brand.webp" alt="אותה אריזה עם עיצוב לדוגמה" />
+        <img src="./images/cards/demo-plain.webp?v=2" alt="אריזה ללא מיתוג" />
+        <img className={on ? 'on' : ''} src="./images/cards/demo-brand.webp?v=2" alt="אותה אריזה עם עיצוב של בזלת" />
         <span className={`hero-demo-tag ${on ? 'on' : ''}`}>{on ? 'עם המותג שלכם' : 'ללא מיתוג'}</span>
       </div>
       <div className="hero-demo-text">
@@ -718,7 +718,7 @@ export default function App() {
           text="בזלת מרחיבה את מגוון פתרונות האריזה שלה לתפרחות, מגולגלות, שמנים ומוצרים משולבים, כדי שתוכלו לבנות פורטפוליו מוצרים שמתאים לאסטרטגיה המסחרית שלכם. האריזות מוצגות ללא מיתוג, כך שתוכלו לבחור את האריזה המתאימה ולהתאים אותה למותג שלכם."
           extra={<>
             <button className="hero-cta" onClick={() => document.getElementById('cats')?.scrollIntoView({ behavior: 'smooth' })}>בחרו קטגוריה</button>
-            <HeroDemo onTry={() => { const d = getProduct('flower-standard'); const sb = getSubcategory(d.subcategoryId); demoNext = true; go(sb.parentId, sb.id, d.id); }} /></>}>
+            <HeroDemo onTry={() => { const d = getProduct('flower-gift'); const sb = getSubcategory(d.subcategoryId); demoNext = true; go(sb.parentId, sb.id, d.id); }} /></>}>
           <div className="strip"><div className="wrap strip-in">
             <span>IMC-GMP</span><i>·</i><span>{total} פתרונות אריזה</span><i>·</i>
             <span>{mainCategories.length} קטגוריות</span><i>·</i><span>ללא מיתוג – התאמה מלאה למותג</span>
